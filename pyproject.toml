@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eu-compliance-cli"
+version = "1.0.0"
+description = "Zero-AI deterministic CLI & GitHub Action for EU 2027 compliance: EAA (WCAG 2.1 AA), DORA RoI (ISO 17442 LEI Mod-97), CRA SBOM, and EU Battery Passport (Annex XIII)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Microfactory Studio", email = "hello@microfactorystudio.uk"}]
+keywords = ["eu-compliance", "dora", "cra", "sbom", "eaa", "wcag", "battery-passport", "lei", "github-action"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://microfactorystudio.uk/tools"
+Repository = "https://github.com/tedin7/eu-compliance-cli"
+"Online Validators" = "https://microfactorystudio.uk/tools"
+"RapidAPI Micro-APIs" = "https://rapidapi.com/TommasoDeRosa/api/microfactory-b2b-security-eu-e-invoice-apis"
+
+[project.scripts]
+eu-compliance = "eu_compliance_cli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["eu_compliance_cli*"]

@@ -1,0 +1,32 @@
+name: "EU 2027 Compliance Scanner (EAA, DORA RoI, CRA SBOM, Battery Passport)"
+description: "Zero-AI deterministic EU compliance checks in CI: EAA/WCAG 2.1 AA, DORA LEI Mod-97 RoI linter, CRA SBOM, and Battery Passport Annex XIII."
+author: "Microfactory Studio"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  command:
+    description: "Check to run: eaa | dora | cra | battery"
+    required: true
+  target:
+    description: "File path (or public HTTPS URL for eaa)"
+    required: true
+  fail-on-high:
+    description: "Exit non-zero if HIGH severity findings are detected (true/false)"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run eu-compliance-cli
+      shell: bash
+      run: |
+        ARGS="${{ inputs.command }} ${{ inputs.target }}"
+        if [ "${{ inputs.fail-on-high }}" = "true" ]; then
+          ARGS="$ARGS --fail-on-high"
+        fi
+        python3 -m eu_compliance_cli.cli $ARGS
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
